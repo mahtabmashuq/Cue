@@ -1,0 +1,406 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0624C1BAF26BFF3DE8EC9067 /* HUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E3C50AA6E2CF17746FE64C /* HUD.swift */; };
+		15E113330CFF28DB02D614CA /* PlaylistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82EEE41C5E62359565C1E79A /* PlaylistView.swift */; };
+		1B891F51107B5B48A4499447 /* UITestHooks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39F80AEDBFC37529DC4185D3 /* UITestHooks.swift */; };
+		86AB279B4183BAA703EA0135 /* VideoSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBF74C104EEA08317D794894 /* VideoSurface.swift */; };
+		9140AA907669D762F626464D /* Panels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C78EAF3DA07E12548178705 /* Panels.swift */; };
+		A4A6F2B87638B788E046BBB0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D79DD89A0E4DD299D6254ADC /* ContentView.swift */; };
+		DED1EDC634EB27B37F165973 /* PlayerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02CD95B38B1AE3AA548FA20 /* PlayerEngine.swift */; };
+		E71E581E6897FC247AD60F7E /* MacMediaPlayerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6D7C63EE1B2142CC5A49F36 /* MacMediaPlayerApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		39F80AEDBFC37529DC4185D3 /* UITestHooks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITestHooks.swift; sourceTree = "<group>"; };
+		3C78EAF3DA07E12548178705 /* Panels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panels.swift; sourceTree = "<group>"; };
+		8146C78EA338AA518F28FFA8 /* MacMediaPlayer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacMediaPlayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		82EEE41C5E62359565C1E79A /* PlaylistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistView.swift; sourceTree = "<group>"; };
+		98A89D1AD5B551613DD9B0FB /* MacMediaPlayer-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MacMediaPlayer-Bridging-Header.h"; sourceTree = "<group>"; };
+		B6D7C63EE1B2142CC5A49F36 /* MacMediaPlayerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacMediaPlayerApp.swift; sourceTree = "<group>"; };
+		C56513794BCAE61BBC69B610 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C8E3C50AA6E2CF17746FE64C /* HUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUD.swift; sourceTree = "<group>"; };
+		CBF74C104EEA08317D794894 /* VideoSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoSurface.swift; sourceTree = "<group>"; };
+		D79DD89A0E4DD299D6254ADC /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		E02CD95B38B1AE3AA548FA20 /* PlayerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerEngine.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2B4737454B7C1E01416611E6 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				D79DD89A0E4DD299D6254ADC /* ContentView.swift */,
+				C8E3C50AA6E2CF17746FE64C /* HUD.swift */,
+				3C78EAF3DA07E12548178705 /* Panels.swift */,
+				82EEE41C5E62359565C1E79A /* PlaylistView.swift */,
+				CBF74C104EEA08317D794894 /* VideoSurface.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		36523DFA696935348B37F744 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				C56513794BCAE61BBC69B610 /* Info.plist */,
+				98A89D1AD5B551613DD9B0FB /* MacMediaPlayer-Bridging-Header.h */,
+				39F80AEDBFC37529DC4185D3 /* UITestHooks.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		64D38ECA38D63BFD043CF6E5 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B6D7C63EE1B2142CC5A49F36 /* MacMediaPlayerApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		C8C5358F41E63F5F3EFD0134 = {
+			isa = PBXGroup;
+			children = (
+				D6D3444B396773C964BCC91E /* MacMediaPlayer */,
+				EA3F1614ECCF09E79AF5F602 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CA6FB66C4223A212D1B800BA /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				E02CD95B38B1AE3AA548FA20 /* PlayerEngine.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		D6D3444B396773C964BCC91E /* MacMediaPlayer */ = {
+			isa = PBXGroup;
+			children = (
+				64D38ECA38D63BFD043CF6E5 /* App */,
+				CA6FB66C4223A212D1B800BA /* Engine */,
+				36523DFA696935348B37F744 /* Support */,
+				2B4737454B7C1E01416611E6 /* Views */,
+			);
+			path = MacMediaPlayer;
+			sourceTree = "<group>";
+		};
+		EA3F1614ECCF09E79AF5F602 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8146C78EA338AA518F28FFA8 /* MacMediaPlayer.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1926E229CCD51F3E1269AD21 /* MacMediaPlayer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 70AE785665F7B249A6C32D92 /* Build configuration list for PBXNativeTarget "MacMediaPlayer" */;
+			buildPhases = (
+				89D7BB9FAD6F98BDD542F118 /* Sources */,
+				61F29D1B1DF187D5645AB2F2 /* Embed libvlc and VLC plugins */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MacMediaPlayer;
+			packageProductDependencies = (
+			);
+			productName = MacMediaPlayer;
+			productReference = 8146C78EA338AA518F28FFA8 /* MacMediaPlayer.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CB115C68B677A7791FA111F2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1926E229CCD51F3E1269AD21 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = F503943C5E492FA000843A39 /* Build configuration list for PBXProject "MacMediaPlayer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C8C5358F41E63F5F3EFD0134;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = EA3F1614ECCF09E79AF5F602 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1926E229CCD51F3E1269AD21 /* MacMediaPlayer */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		61F29D1B1DF187D5645AB2F2 /* Embed libvlc and VLC plugins */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Embed libvlc and VLC plugins";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/Scripts/embed-libvlc.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		89D7BB9FAD6F98BDD542F118 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A4A6F2B87638B788E046BBB0 /* ContentView.swift in Sources */,
+				0624C1BAF26BFF3DE8EC9067 /* HUD.swift in Sources */,
+				E71E581E6897FC247AD60F7E /* MacMediaPlayerApp.swift in Sources */,
+				9140AA907669D762F626464D /* Panels.swift in Sources */,
+				DED1EDC634EB27B37F165973 /* PlayerEngine.swift in Sources */,
+				15E113330CFF28DB02D614CA /* PlaylistView.swift in Sources */,
+				1B891F51107B5B48A4499447 /* UITestHooks.swift in Sources */,
+				86AB279B4183BAA703EA0135 /* VideoSurface.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		07E54DF2AA74C1EF0934FB91 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		727E0C103BF1CC096A0E2AFC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A330ED01E55ECE4EE70F3D6F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Vendor/libvlc/include",
+				);
+				INFOPLIST_FILE = MacMediaPlayer/Support/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path/../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(SRCROOT)/Vendor/libvlc/lib",
+				);
+				OTHER_LDFLAGS = (
+					"-lvlc",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mahtabmashuq.MacMediaPlayer;
+				PRODUCT_NAME = "Mac Media Player";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "MacMediaPlayer/Support/MacMediaPlayer-Bridging-Header.h";
+			};
+			name = Debug;
+		};
+		D273EDDEA47656C25E6DDD74 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Vendor/libvlc/include",
+				);
+				INFOPLIST_FILE = MacMediaPlayer/Support/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"@executable_path/../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(SRCROOT)/Vendor/libvlc/lib",
+				);
+				OTHER_LDFLAGS = (
+					"-lvlc",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mahtabmashuq.MacMediaPlayer;
+				PRODUCT_NAME = "Mac Media Player";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "MacMediaPlayer/Support/MacMediaPlayer-Bridging-Header.h";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		70AE785665F7B249A6C32D92 /* Build configuration list for PBXNativeTarget "MacMediaPlayer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A330ED01E55ECE4EE70F3D6F /* Debug */,
+				D273EDDEA47656C25E6DDD74 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F503943C5E492FA000843A39 /* Build configuration list for PBXProject "MacMediaPlayer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				727E0C103BF1CC096A0E2AFC /* Debug */,
+				07E54DF2AA74C1EF0934FB91 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CB115C68B677A7791FA111F2 /* Project object */;
+}
