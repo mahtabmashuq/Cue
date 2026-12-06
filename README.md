@@ -5,6 +5,18 @@ _Cue: in film and theatre, the moment playback begins._
 A native macOS player that looks and behaves like QuickTime Player, built on libvlc
 (VLC 4.0) compiled from the [VideoLAN VLC source](https://github.com/videolan/vlc).
 
+![Cue playing a video, with the floating playback controls visible](docs/screenshots/player.png)
+
+It plays what VLC plays (MKV, AVI, WebM, DVDs, almost any subtitle format) in a window that
+gets out of the way: no sidebars, no playlists, controls that fade when you stop moving.
+
+| Playback settings | Subtitle settings |
+| --- | --- |
+| ![Playback settings](docs/screenshots/settings-playback.png) | ![Subtitle settings](docs/screenshots/settings-subtitles.png) |
+
+<sub>Screenshots show [Big Buck Bunny](https://peach.blender.org), (c) Blender Foundation, licensed
+under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).</sub>
+
 ## Installing
 
 Download the latest `Cue-<version>-arm64.dmg` from the Releases page, open it, and drag Cue
