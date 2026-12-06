@@ -6,3 +6,4 @@ xcuserdata/
 vendor/vlc
 Vendor/libvlc/
 vlc-build.log
+dist/

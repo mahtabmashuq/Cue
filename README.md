@@ -5,6 +5,24 @@ _Cue: in film and theatre, the moment playback begins._
 A native macOS player that looks and behaves like QuickTime Player, built on libvlc
 (VLC 4.0) compiled from the [VideoLAN VLC source](https://github.com/videolan/vlc).
 
+## Installing
+
+Download the latest `Cue-<version>-arm64.dmg` from the Releases page, open it, and drag Cue
+into Applications. Cue needs an Apple Silicon Mac running macOS 14 or later.
+
+Cue is not notarised by Apple yet, so macOS blocks it the first time. To open it:
+
+1. Double-click Cue once and dismiss the warning.
+2. Open System Settings > Privacy & Security, scroll down, and click **Open Anyway**.
+
+Or, in Terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Cue.app
+```
+
+To build the DMG yourself, stage the VLC engine (see below) and run `./Scripts/make-dmg.sh`.
+
 ## Build and run
 
 ```bash
