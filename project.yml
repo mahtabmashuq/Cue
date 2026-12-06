@@ -15,10 +15,14 @@ targets:
     platform: macOS
     sources:
       - path: MacMediaPlayer
+      # Icon Composer bundle (macOS 26 Liquid Glass); actool also emits an .icns for macOS 14 and 15.
+      - path: Icon/AppIcon.icon
+        type: file
+        buildPhase: resources
     settings:
       base:
-        PRODUCT_NAME: Mac Media Player
-        PRODUCT_BUNDLE_IDENTIFIER: com.mahtabmashuq.MacMediaPlayer
+        PRODUCT_NAME: Cue
+        PRODUCT_BUNDLE_IDENTIFIER: com.mahtabmashuq.Cue
         SWIFT_OBJC_BRIDGING_HEADER: MacMediaPlayer/Support/MacMediaPlayer-Bridging-Header.h
         HEADER_SEARCH_PATHS: ["$(SRCROOT)/Vendor/libvlc/include"]
         LIBRARY_SEARCH_PATHS: ["$(SRCROOT)/Vendor/libvlc/lib"]
@@ -30,6 +34,7 @@ targets:
         ENABLE_HARDENED_RUNTIME: NO
         ENABLE_APP_SANDBOX: NO
         ENABLE_USER_SCRIPT_SANDBOXING: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: MacMediaPlayer/Support/Info.plist
     postBuildScripts:

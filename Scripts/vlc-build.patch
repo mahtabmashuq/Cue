@@ -1,0 +1,13 @@
+diff --git a/extras/package/macosx/build.sh b/extras/package/macosx/build.sh
+index e39bf9c..47b7675 100755
+--- a/extras/package/macosx/build.sh
++++ b/extras/package/macosx/build.sh
+@@ -192,7 +192,7 @@ case $LICENSE in
+     ;;
+ esac
+ 
+-CONTRIBFLAGS="$CONTRIBFLAGS --enable-sections"
++CONTRIBFLAGS="$CONTRIBFLAGS --enable-sections --disable-sparkle --disable-breakpad"
+ 
+ if [ "$REBUILD" = "yes" ]; then
+     rm -rf contrib-$HOST_TRIPLET

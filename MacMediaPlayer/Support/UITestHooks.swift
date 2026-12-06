@@ -3,7 +3,7 @@ import AppKit
 import SwiftUI
 
 /// Debug-only self-test hooks. Inactive unless the app is launched with MMP_TEST_DIR set,
-/// e.g. `open --env MMP_TEST_DIR=/some/dir -a "Mac Media Player"`. Commands arrive as
+/// e.g. `open --env MMP_TEST_DIR=/some/dir -a "Cue"`. Commands arrive as
 /// distributed notifications named "com.mahtabmashuq.MMP.test" whose object is the command:
 ///   snap <name>          PNG of every visible app window + a state dump
 ///   state <name>         state dump only (JSON)
@@ -11,6 +11,8 @@ import SwiftUI
 ///   ctxmenu <name>       right-click menu dump
 ///   key <code> <chars> [shift|option|command ...]   real key event through the app's event queue
 ///   mouse                synthetic mouse move over the player (reveals controls)
+///   vsnap <name>         VLC frame capture incl. subtitles; teststyle / resetprefs: engine restart tests
+///   settings <tab>       open Settings on general, playback, audio, subtitles, video or advanced
 enum UITestHooks {
     private static var observer: Any?
 
@@ -61,6 +63,40 @@ enum UITestHooks {
             _ = w
             // Same values the keyDown monitor extracts from a real NSEvent.
             _ = KeyRouter.handle(KeyPress(code: code, flags: flags.rawValue, chars: chars), assumeKeyWindow: true)
+        case "settings":
+            // settings <tab>: opens Cue > Settings on that tab.
+            UserDefaults.standard.set(name, forKey: "settings.lastTab")
+            // Trigger the real Cue > Settings... menu item (the Cmd-comma item in the app menu).
+            if let appMenu = NSApp.mainMenu?.items.first?.submenu,
+               let index = appMenu.items.firstIndex(where: { $0.keyEquivalent == "," }) {
+                appMenu.performActionForItem(at: index)
+            }
+        case "vsnap":
+            // vsnap <name>: VLC's own frame capture (includes rendered subtitles) into the test dir.
+            let url = dir.appendingPathComponent("\(name)-video.png")
+            _ = libvlc_video_take_snapshot(PlayerEngine.shared.player, 0, url.path, 0, 0)
+        case "subon":
+            // Turns on the first subtitle track, as choosing it from the Subtitles menu would.
+            let e = PlayerEngine.shared
+            if let t = e.subtitleTracks.first { e.select(track: t, type: libvlc_track_text) }
+        case "teststyle":
+            // teststyle: yellow bold subtitles on a medium box, applied via the real Restart Engine path.
+            let prefs = Preferences.shared
+            prefs.subtitleColor = 0xFFFF00
+            prefs.subtitleBold = true
+            prefs.subtitleBackground = 128
+            PlayerEngine.shared.restartEngine()
+        case "eqon":
+            PlayerEngine.shared.loadEqualizerPreset(4)
+        case "prefcolor":
+            // Changes an engine setting without restarting, so Settings shows its Restart Engine bar.
+            Preferences.shared.subtitleColor = 0xFFFF00
+        case "hwoff":
+            Preferences.shared.hardwareDecoding = false
+            PlayerEngine.shared.restartEngine()
+        case "resetprefs":
+            Preferences.shared.resetToDefaults()
+            PlayerEngine.shared.restartEngine()
         case "mouse":
             guard let w = WindowActions.mainWindow, let content = w.contentView else { return }
             let p = NSPoint(x: content.bounds.midX, y: content.bounds.midY)
@@ -80,6 +116,25 @@ enum UITestHooks {
         }
     }
 
+    /// Debug only: records VLC's module-selection log lines (for example which video decoder
+    /// was chosen) to MMP_TEST_DIR/vlc-modules.log, so engine settings can be verified.
+    static func attachLog(to instance: OpaquePointer?) {
+        guard let instance, ProcessInfo.processInfo.environment["MMP_TEST_DIR"] != nil else { return }
+        libvlc_log_set(instance, { _, _, _, fmt, args in
+            guard let fmt, let args, let dir = ProcessInfo.processInfo.environment["MMP_TEST_DIR"] else { return }
+            var buffer = [CChar](repeating: 0, count: 1024)
+            vsnprintf(&buffer, buffer.count, fmt, args)
+            let line = String(cString: buffer)
+            guard line.contains("decoder module") || line.contains("video output module") else { return }
+            let url = URL(fileURLWithPath: dir).appendingPathComponent("vlc-modules.log")
+            if let h = try? FileHandle(forWritingTo: url) {
+                h.seekToEndOfFile(); h.write((line + "\n").data(using: .utf8)!); try? h.close()
+            } else {
+                try? (line + "\n").write(to: url, atomically: true, encoding: .utf8)
+            }
+        }, nil)
+    }
+
     @MainActor
     private static func snapshot(_ w: NSWindow, to url: URL) {
         guard let frameView = w.contentView?.superview ?? w.contentView,
@@ -95,7 +150,7 @@ enum UITestHooks {
         let titlebarAlpha = w?.standardWindowButton(.closeButton)?.superview?.alphaValue ?? -1
         let state: [String: Any] = [
             "isPlaying": e.isPlaying, "hasMedia": e.hasMedia, "hasVideo": e.hasVideo,
-            "isAudioOnly": e.isAudioOnly, "timeMs": e.currentTimeMs, "lengthMs": e.lengthMs,
+            "isAudioOnly": e.isAudioOnly, "equalizerOn": e.equalizerEnabled, "equalizerPreset": e.equalizerPreset, "engineNeedsRestart": e.engineNeedsRestart, "timeMs": e.currentTimeMs, "lengthMs": e.lengthMs,
             "rate": e.rate, "shuttleSpeed": e.shuttleSpeed, "volume": e.volume, "muted": e.isMuted,
             "osd": e.osdMessage ?? "", "title": e.nowPlayingTitle, "loop": e.isLooping,
             "shuffle": e.shuffle, "audioDelayMs": e.audioDelayMs, "subtitleDelayMs": e.subtitleDelayMs,

@@ -10,16 +10,21 @@
 		0624C1BAF26BFF3DE8EC9067 /* HUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E3C50AA6E2CF17746FE64C /* HUD.swift */; };
 		15E113330CFF28DB02D614CA /* PlaylistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82EEE41C5E62359565C1E79A /* PlaylistView.swift */; };
 		1B891F51107B5B48A4499447 /* UITestHooks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39F80AEDBFC37529DC4185D3 /* UITestHooks.swift */; };
+		55FFA26618FEB0D494220399 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 02EB651A36E022B1A1BE897D /* AppIcon.icon */; };
 		86AB279B4183BAA703EA0135 /* VideoSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBF74C104EEA08317D794894 /* VideoSurface.swift */; };
 		9140AA907669D762F626464D /* Panels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C78EAF3DA07E12548178705 /* Panels.swift */; };
+		A3E351393B8C793EE305099A /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ADC41ED7774280C317E1F4C /* Preferences.swift */; };
 		A4A6F2B87638B788E046BBB0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D79DD89A0E4DD299D6254ADC /* ContentView.swift */; };
+		A7C892D5B9EEAE5A01894685 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA72C222AB2C50B9F33755F6 /* SettingsView.swift */; };
 		DED1EDC634EB27B37F165973 /* PlayerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02CD95B38B1AE3AA548FA20 /* PlayerEngine.swift */; };
 		E71E581E6897FC247AD60F7E /* MacMediaPlayerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6D7C63EE1B2142CC5A49F36 /* MacMediaPlayerApp.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		02EB651A36E022B1A1BE897D /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		39F80AEDBFC37529DC4185D3 /* UITestHooks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITestHooks.swift; sourceTree = "<group>"; };
 		3C78EAF3DA07E12548178705 /* Panels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panels.swift; sourceTree = "<group>"; };
+		4ADC41ED7774280C317E1F4C /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
 		8146C78EA338AA518F28FFA8 /* MacMediaPlayer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacMediaPlayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		82EEE41C5E62359565C1E79A /* PlaylistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistView.swift; sourceTree = "<group>"; };
 		98A89D1AD5B551613DD9B0FB /* MacMediaPlayer-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MacMediaPlayer-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -29,6 +34,7 @@
 		CBF74C104EEA08317D794894 /* VideoSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoSurface.swift; sourceTree = "<group>"; };
 		D79DD89A0E4DD299D6254ADC /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		E02CD95B38B1AE3AA548FA20 /* PlayerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerEngine.swift; sourceTree = "<group>"; };
+		FA72C222AB2C50B9F33755F6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -65,6 +71,7 @@
 		C8C5358F41E63F5F3EFD0134 = {
 			isa = PBXGroup;
 			children = (
+				FBC84CAB08311E60C11D58E7 /* Icon */,
 				D6D3444B396773C964BCC91E /* MacMediaPlayer */,
 				EA3F1614ECCF09E79AF5F602 /* Products */,
 			);
@@ -78,11 +85,21 @@
 			path = Engine;
 			sourceTree = "<group>";
 		};
+		CB16ECD3ADC392939FDD4F7D /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				4ADC41ED7774280C317E1F4C /* Preferences.swift */,
+				FA72C222AB2C50B9F33755F6 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
 		D6D3444B396773C964BCC91E /* MacMediaPlayer */ = {
 			isa = PBXGroup;
 			children = (
 				64D38ECA38D63BFD043CF6E5 /* App */,
 				CA6FB66C4223A212D1B800BA /* Engine */,
+				CB16ECD3ADC392939FDD4F7D /* Settings */,
 				36523DFA696935348B37F744 /* Support */,
 				2B4737454B7C1E01416611E6 /* Views */,
 			);
@@ -97,6 +114,14 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		FBC84CAB08311E60C11D58E7 /* Icon */ = {
+			isa = PBXGroup;
+			children = (
+				02EB651A36E022B1A1BE897D /* AppIcon.icon */,
+			);
+			path = Icon;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -105,6 +130,7 @@
 			buildConfigurationList = 70AE785665F7B249A6C32D92 /* Build configuration list for PBXNativeTarget "MacMediaPlayer" */;
 			buildPhases = (
 				89D7BB9FAD6F98BDD542F118 /* Sources */,
+				32D0E2F9F52775568CCBEFBC /* Resources */,
 				61F29D1B1DF187D5645AB2F2 /* Embed libvlc and VLC plugins */,
 			);
 			buildRules = (
@@ -151,6 +177,17 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		32D0E2F9F52775568CCBEFBC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55FFA26618FEB0D494220399 /* AppIcon.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXShellScriptBuildPhase section */
 		61F29D1B1DF187D5645AB2F2 /* Embed libvlc and VLC plugins */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -184,6 +221,8 @@
 				9140AA907669D762F626464D /* Panels.swift in Sources */,
 				DED1EDC634EB27B37F165973 /* PlayerEngine.swift in Sources */,
 				15E113330CFF28DB02D614CA /* PlaylistView.swift in Sources */,
+				A3E351393B8C793EE305099A /* Preferences.swift in Sources */,
+				A7C892D5B9EEAE5A01894685 /* SettingsView.swift in Sources */,
 				1B891F51107B5B48A4499447 /* UITestHooks.swift in Sources */,
 				86AB279B4183BAA703EA0135 /* VideoSurface.swift in Sources */,
 			);
@@ -340,8 +379,8 @@
 				OTHER_LDFLAGS = (
 					"-lvlc",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.mahtabmashuq.MacMediaPlayer;
-				PRODUCT_NAME = "Mac Media Player";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mahtabmashuq.Cue;
+				PRODUCT_NAME = Cue;
 				SDKROOT = macosx;
 				SWIFT_OBJC_BRIDGING_HEADER = "MacMediaPlayer/Support/MacMediaPlayer-Bridging-Header.h";
 			};
@@ -372,8 +411,8 @@
 				OTHER_LDFLAGS = (
 					"-lvlc",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.mahtabmashuq.MacMediaPlayer;
-				PRODUCT_NAME = "Mac Media Player";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mahtabmashuq.Cue;
+				PRODUCT_NAME = Cue;
 				SDKROOT = macosx;
 				SWIFT_OBJC_BRIDGING_HEADER = "MacMediaPlayer/Support/MacMediaPlayer-Bridging-Header.h";
 			};

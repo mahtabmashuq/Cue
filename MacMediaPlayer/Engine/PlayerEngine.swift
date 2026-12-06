@@ -39,9 +39,17 @@ final class PlayerEngine: ObservableObject {
     static let shared = PlayerEngine()
 
     // libvlc handles
-    private let instance: OpaquePointer?
-    let player: OpaquePointer?
+    private var instance: OpaquePointer?
+    private(set) var player: OpaquePointer?
     private weak var drawable: NSView?
+    private let prefs = Preferences.shared
+
+    /// The startup-only VLC arguments the running engine was created with; Settings compares
+    /// these with the current preferences to show "Restart Engine".
+    @Published private(set) var appliedEngineArguments: [String] = []
+    /// Set when VLC refused the chosen engine settings and Cue fell back to defaults.
+    @Published private(set) var engineWarning: String?
+    private var pendingResumeIsSilent = false
 
     // QuickTime-style state
     @Published private(set) var videoSize: CGSize = .zero
@@ -70,7 +78,12 @@ final class PlayerEngine: ObservableObject {
     @Published var rate: Float = 1.0 {
         didSet { if shuttleSpeed == 0 { applyRate(rate) } }
     }
-    @Published var volume: Int = 100 { didSet { applyVolume() } }
+    @Published var volume: Int = 100 {
+        didSet {
+            applyVolume()
+            if prefs.rememberVolume { prefs.lastVolume = volume }
+        }
+    }
     @Published var isMuted = false { didSet { libvlc_audio_set_mute(player, isMuted ? 1 : 0) } }
 
     // Tracks, titles, chapters
@@ -92,7 +105,12 @@ final class PlayerEngine: ObservableObject {
     // Sync (milliseconds)
     @Published var audioDelayMs: Int64 = 0 { didSet { libvlc_audio_set_delay(player, audioDelayMs * 1000) } }
     @Published var subtitleDelayMs: Int64 = 0 { didSet { libvlc_video_set_spu_delay(player, subtitleDelayMs * 1000) } }
-    @Published var subtitleScale: Float = 1.0 { didSet { libvlc_video_set_spu_text_scale(player, subtitleScale) } }
+    @Published var subtitleScale: Float = 1.0 {
+        didSet {
+            libvlc_video_set_spu_text_scale(player, subtitleScale)
+            if prefs.rememberSubtitleSize { prefs.lastSubtitleScale = subtitleScale }
+        }
+    }
 
     // Video options
     @Published var aspectRatio = "default" { didSet { applyAspect() } }
@@ -177,9 +195,7 @@ final class PlayerEngine: ObservableObject {
     // MARK: Lifecycle
 
     private init() {
-        instance = libvlc_new(0, nil)
-        player = instance.flatMap { libvlc_media_player_new($0, nil, nil) }
-
+        // Equalizer tables are global in libvlc and do not need an instance.
         let bandCount = Int(libvlc_audio_equalizer_get_band_count())
         equalizerFrequencies = (0..<bandCount).map { libvlc_audio_equalizer_get_band_frequency(UInt32($0)) }
         equalizerPresetNames = (0..<Int(libvlc_audio_equalizer_get_preset_count())).map {
@@ -187,10 +203,9 @@ final class PlayerEngine: ObservableObject {
         }
         equalizerBands = Array(repeating: 0, count: bandCount)
 
-        if instance == nil || player == nil {
-            errorMessage = "libvlc failed to initialise. Check that the VLC plugins are bundled."
-        }
-        libvlc_media_player_set_video_title_display(player, libvlc_position_disable, 0)
+        createEngine()
+
+        restoreSessionMemory()
 
         recentURLs = (UserDefaults.standard.array(forKey: "recentURLs") as? [String] ?? [])
             .compactMap(URL.init(string:))
@@ -201,6 +216,94 @@ final class PlayerEngine: ObservableObject {
     }
 
     var libvlcVersion: String { String(cString: libvlc_get_version()) }
+
+    // MARK: Engine (libvlc instance)
+
+    /// Creates the libvlc instance and player with the user's startup-only VLC settings.
+    /// If VLC rejects them, Cue starts with VLC's defaults instead of failing to play anything.
+    private func createEngine() {
+        let args = prefs.engineArguments
+        var created = Self.makeInstance(args)
+        engineWarning = nil
+        if created == nil && !args.isEmpty {
+            created = Self.makeInstance([])
+            engineWarning = "VLC did not accept some engine settings, so Cue is using VLC's defaults. "
+                + "Check Settings, or use Reset to Defaults."
+        }
+        instance = created
+        appliedEngineArguments = created == nil ? [] : (engineWarning == nil ? args : [])
+        #if DEBUG
+        UITestHooks.attachLog(to: instance)
+        #endif
+        player = instance.flatMap { libvlc_media_player_new($0, nil, nil) }
+        if instance == nil || player == nil {
+            errorMessage = "libvlc failed to initialise. Check that the VLC plugins are bundled."
+        }
+        libvlc_media_player_set_video_title_display(player, libvlc_position_disable, 0)
+        if let drawable { libvlc_media_player_set_nsobject(player, Unmanaged.passUnretained(drawable).toOpaque()) }
+    }
+
+    private static func makeInstance(_ args: [String]) -> OpaquePointer? {
+        var cStrings = args.map { strdup($0) }
+        defer { cStrings.forEach { free($0) } }
+        return cStrings.withUnsafeMutableBufferPointer { buf in
+            buf.baseAddress!.withMemoryRebound(to: UnsafePointer<CChar>?.self, capacity: buf.count) {
+                libvlc_new(Int32(args.count), args.isEmpty ? nil : $0)
+            }
+        }
+    }
+
+    var engineNeedsRestart: Bool { prefs.engineArguments != appliedEngineArguments && engineWarning == nil }
+
+    /// Rebuilds VLC with the current startup settings, then resumes the current video at the
+    /// same position (without the "Resumed" banner).
+    func restartEngine() {
+        let index = currentIndex
+        let resumeAt = currentTimeMs
+        let wasPlaying = isPlaying
+        let hadMedia = hasMedia
+        cancelShuttle()
+        saveResumePosition()
+        userStopped = true
+        if let player { libvlc_media_player_stop_async(player); libvlc_media_player_release(player) }
+        if let instance { libvlc_release(instance) }
+        player = nil
+        instance = nil
+        lastState = libvlc_NothingSpecial
+        resetPlaybackState()
+        hasMedia = false
+        isPlaying = false
+        createEngine()
+        applyVolume()
+        libvlc_audio_set_mute(player, isMuted ? 1 : 0)
+        libvlc_video_set_spu_text_scale(player, subtitleScale)
+        applyEqualizer()
+        if hadMedia, let index {
+            play(index: index)
+            pendingResumeMs = resumeAt > 1000 ? resumeAt : nil
+            pendingResumeIsSilent = true
+            if !wasPlaying { pauseAfterResume = true }
+        }
+        flash(engineWarning == nil ? "Engine restarted" : "Engine restarted with defaults")
+    }
+
+    private var pauseAfterResume = false
+    private var memoryRestored = false
+
+    /// Applies what Cue remembers between launches (rules in docs/settings-and-memory.md).
+    private func restoreSessionMemory() {
+        if prefs.rememberVolume { volume = min(max(prefs.lastVolume, 0), 100) }   // never restore a boost above 100%
+        if prefs.rememberSubtitleSize { subtitleScale = min(max(prefs.lastSubtitleScale, 0.5), 3) }
+        if prefs.rememberEqualizer, let eq = prefs.lastEqualizer, eq.bands.count == equalizerBands.count {
+            equalizerPreset = eq.preset
+            equalizerPreamp = min(max(eq.preamp, -20), 20)
+            equalizerBands = eq.bands.map { min(max($0, -20), 20) }
+            equalizerEnabled = eq.enabled
+        }
+        deinterlace = prefs.defaultDeinterlace
+        floatOnTop = prefs.floatOnTopByDefault
+        memoryRestored = true
+    }
 
     func attach(view: NSView) {
         drawable = view
@@ -242,7 +345,11 @@ final class PlayerEngine: ObservableObject {
         isAudioOnly = false
         mediaStart = Date()
         resumedFromMs = nil
-        pendingResumeMs = savedResumePosition(for: url)
+        pendingResumeMs = prefs.resumePlayback ? savedResumePosition(for: url) : nil
+        pendingResumeIsSilent = false
+        pauseAfterResume = false
+        // Per-file VLC options from Settings. Added untrusted: VLC applies only options it marks safe.
+        for option in prefs.mediaOptions { libvlc_media_add_option(media, option) }
         libvlc_media_player_set_media(player, media)
         // Keep our own reference: during a switch libvlc_media_player_get_media can still
         // return the previous item, which would leak its size and tracks into the new one.
@@ -395,9 +502,10 @@ final class PlayerEngine: ObservableObject {
     func arrow(forward: Bool) {
         guard hasMedia else { return }
         cancelShuttle()
-        if isPlaying {
-            jump(bySeconds: forward ? 10 : -10)
-            flash(forward ? "+10 s" : "−10 s")
+        let skip = prefs.skipSeconds
+        if isPlaying || !prefs.arrowsStepFramesWhenPaused {
+            jump(bySeconds: forward ? skip : -skip)
+            flash(forward ? "+\(skip) s" : "−\(skip) s")
         } else if forward {
             nextFrame()
         } else {
@@ -423,6 +531,7 @@ final class PlayerEngine: ObservableObject {
     // MARK: On-screen messages (VLC-style OSD)
 
     func flash(_ message: String) {
+        guard prefs.showOnScreenMessages else { return }
         osdMessage = message
         osdWork?.cancel()
         let work = DispatchWorkItem { [weak self] in self?.osdMessage = nil }
@@ -450,6 +559,11 @@ final class PlayerEngine: ObservableObject {
     }
 
     func persistState() { saveResumePosition() }
+
+    func clearResumePositions() {
+        UserDefaults.standard.removeObject(forKey: Self.resumeKey)
+        resumedFromMs = nil
+    }
 
     // MARK: Copy frame (QuickTime Edit > Copy)
 
@@ -739,6 +853,12 @@ final class PlayerEngine: ObservableObject {
     }
 
     private func applyEqualizer() {
+        // Only save once startup restore is done; before that the empty initial bands would
+        // overwrite the remembered equalizer.
+        if memoryRestored, prefs.rememberEqualizer, equalizerBands.count == equalizerFrequencies.count {
+            prefs.lastEqualizer = .init(enabled: equalizerEnabled, preamp: equalizerPreamp,
+                                        bands: equalizerBands, preset: equalizerPreset)
+        }
         guard let player else { return }
         guard equalizerEnabled, let eq = libvlc_audio_equalizer_new() else {
             libvlc_media_player_set_equalizer(player, nil)
@@ -797,7 +917,12 @@ final class PlayerEngine: ObservableObject {
                 pendingResumeMs = nil
                 if resume < lengthMs - 15_000 {
                     seek(toMs: resume)
-                    resumedFromMs = resume
+                    if pendingResumeIsSilent {
+                        pendingResumeIsSilent = false
+                        if pauseAfterResume { pauseAfterResume = false; libvlc_media_player_set_pause(player, 1) }
+                    } else {
+                        resumedFromMs = resume
+                    }
                     DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak self] in self?.resumedFromMs = nil }
                 }
             }

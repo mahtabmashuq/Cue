@@ -1,0 +1,218 @@
+{
+  "color-space-for-untagged-svg-colors": "display-p3",
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "display-p3:1.00000,0.62000,0.16000,1.00000",
+          "display-p3:0.92000,0.28000,0.10000,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.49999999999999994,
+            "y": 0.0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": "automatic"
+    }
+  ],
+  "groups": [
+    {
+      "name": "play",
+      "blend-mode": "normal",
+      "blur-material": 0.5,
+      "hidden": false,
+      "lighting": "individual",
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.6
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.0
+      },
+      "refractivity": {
+        "enabled": false,
+        "strength": 0,
+        "depth": 0.5
+      },
+      "position": {
+        "scale": 1,
+        "translation-in-points": [
+          0,
+          0
+        ]
+      },
+      "layers": [
+        {
+          "name": "play",
+          "image-name": "play.svg",
+          "glass": true,
+          "hidden": false,
+          "blend-mode": "normal",
+          "fill": {
+            "linear-gradient": [
+              "gray:1.00000,1.00000",
+              "gray:0.90000,1.00000"
+            ],
+            "orientation": {
+              "start": {
+                "x": 0.49999999999999994,
+                "y": 0.0
+              },
+              "stop": {
+                "x": 0.5,
+                "y": 1.0
+              }
+            }
+          },
+          "opacity": 1,
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "echo1",
+      "blend-mode": "normal",
+      "blur-material": 0.5,
+      "hidden": false,
+      "lighting": "individual",
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.3
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.45
+      },
+      "refractivity": {
+        "enabled": false,
+        "strength": 0,
+        "depth": 0.5
+      },
+      "position": {
+        "scale": 1,
+        "translation-in-points": [
+          0,
+          0
+        ]
+      },
+      "layers": [
+        {
+          "name": "echo1",
+          "image-name": "echo1.svg",
+          "glass": true,
+          "hidden": false,
+          "blend-mode": "normal",
+          "fill": {
+            "linear-gradient": [
+              "gray:1.00000,0.85000",
+              "gray:1.00000,0.65000"
+            ],
+            "orientation": {
+              "start": {
+                "x": 0.49999999999999994,
+                "y": 0.0
+              },
+              "stop": {
+                "x": 0.5,
+                "y": 1.0
+              }
+            }
+          },
+          "opacity": 1,
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "echo2",
+      "blend-mode": "normal",
+      "blur-material": 0.5,
+      "hidden": false,
+      "lighting": "individual",
+      "specular": true,
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.01
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.6
+      },
+      "refractivity": {
+        "enabled": false,
+        "strength": 0,
+        "depth": 0.5
+      },
+      "position": {
+        "scale": 1,
+        "translation-in-points": [
+          0,
+          0
+        ]
+      },
+      "layers": [
+        {
+          "name": "echo2",
+          "image-name": "echo2.svg",
+          "glass": true,
+          "hidden": false,
+          "blend-mode": "normal",
+          "fill": {
+            "linear-gradient": [
+              "gray:1.00000,0.55000",
+              "gray:1.00000,0.35000"
+            ],
+            "orientation": {
+              "start": {
+                "x": 0.49999999999999994,
+                "y": 0.0
+              },
+              "stop": {
+                "x": 0.5,
+                "y": 1.0
+              }
+            }
+          },
+          "opacity": 1,
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "supported-platforms": {
+    "circles": [
+      "watchOS"
+    ],
+    "squares": "shared"
+  }
+}

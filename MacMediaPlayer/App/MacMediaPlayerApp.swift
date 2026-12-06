@@ -104,7 +104,7 @@ struct MacMediaPlayerApp: App {
     @StateObject private var engine = PlayerEngine.shared
 
     var body: some Scene {
-        Window("Mac Media Player", id: "main") {
+        Window("Cue", id: "main") {
             ContentView()
                 .environmentObject(engine)
         }
@@ -112,6 +112,12 @@ struct MacMediaPlayerApp: App {
         .defaultSize(width: 720, height: 405)
         .windowResizability(.contentMinSize)
         .commands { PlayerCommands(engine: engine) }
+
+        Settings {
+            SettingsView()
+                .environmentObject(engine)
+                .environmentObject(Preferences.shared)
+        }
 
         Window("Playlist", id: "playlist") {
             PlaylistView().environmentObject(engine).frame(minWidth: 280, minHeight: 300)
@@ -150,7 +156,12 @@ struct MacMediaPlayerApp: App {
 
 struct PlayerCommands: Commands {
     @ObservedObject var engine: PlayerEngine
+    @ObservedObject var prefs = Preferences.shared
     @Environment(\.openWindow) private var openWindow
+
+    private var longSkipLabel: String {
+        Preferences.longSkipChoices.first { $0.0 == prefs.longSkipSeconds }?.1 ?? "\(prefs.longSkipSeconds) s"
+    }
 
     var body: some Commands {
         CommandGroup(replacing: .newItem) {
@@ -215,11 +226,11 @@ struct PlayerCommands: Commands {
             Divider()
             Button("Go to Beginning   ⌥←") { engine.goToStart() }
             Button("Go to End   ⌥→") { engine.goToEnd() }
-            Button("Jump Back 10 s   ←") { engine.jump(bySeconds: -10) }
-            Button("Jump Forward 10 s   →") { engine.jump(bySeconds: 10) }
-            Button("Jump Back 1 min") { engine.jump(bySeconds: -60) }
+            Button("Jump Back \(prefs.skipSeconds) s   ←") { engine.jump(bySeconds: -prefs.skipSeconds) }
+            Button("Jump Forward \(prefs.skipSeconds) s   →") { engine.jump(bySeconds: prefs.skipSeconds) }
+            Button("Jump Back \(longSkipLabel)") { engine.jump(bySeconds: -prefs.longSkipSeconds) }
                 .keyboardShortcut(.leftArrow, modifiers: [.command, .option])
-            Button("Jump Forward 1 min") { engine.jump(bySeconds: 60) }
+            Button("Jump Forward \(longSkipLabel)") { engine.jump(bySeconds: prefs.longSkipSeconds) }
                 .keyboardShortcut(.rightArrow, modifiers: [.command, .option])
             Button("Next Frame   E") { engine.nextFrame() }
             Button("Previous Frame   ⇧E") { engine.previousFrame() }

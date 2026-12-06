@@ -217,7 +217,7 @@ struct ContentView: View {
 
     private var windowTitle: String {
         if !engine.nowPlayingTitle.isEmpty { return engine.nowPlayingTitle }
-        return "Mac Media Player"
+        return "Cue"
     }
 
     private var shouldAutoHide: Bool { engine.isPlaying && showsVideo }
@@ -278,7 +278,7 @@ struct ContentView: View {
             if shouldAutoHide && !hudInteracting { hideChrome() }
         }
         hideWork = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5, execute: work)
+        DispatchQueue.main.asyncAfter(deadline: .now() + Preferences.shared.controlsHideDelay, execute: work)
     }
 
     private func hideChrome() {
