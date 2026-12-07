@@ -37,6 +37,9 @@ To build the DMG yourself, stage the VLC engine (see below) and run `./Scripts/m
 
 ## Build and run
 
+New here? [CONTRIBUTING.md](CONTRIBUTING.md) has the five-minute setup, which downloads a
+prebuilt VLC engine with `./Scripts/fetch-libvlc.sh` so you do not have to compile VLC.
+
 ```bash
 xcodegen generate
 open MacMediaPlayer.xcodeproj   # then Cmd-R
