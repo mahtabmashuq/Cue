@@ -5,6 +5,8 @@ _Cue: in film and theatre, the moment playback begins._
 A native macOS player that looks and behaves like QuickTime Player, built on libvlc
 (VLC 4.0) compiled from the [VideoLAN VLC source](https://github.com/videolan/vlc).
 
+https://github.com/user-attachments/assets/ce5583c7-743c-445a-be99-e4f4284fb282
+
 ![Cue playing a video, with the floating playback controls visible](docs/screenshots/player.png)
 
 It plays what VLC plays (MKV, AVI, WebM, DVDs, almost any subtitle format) in a window that
