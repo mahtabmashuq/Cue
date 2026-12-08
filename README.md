@@ -129,10 +129,6 @@ Refraction is drawn into the artwork: where the far slab passes behind the near 
 is magnified (`ECHO_LENS`, default 1.22), so its edges bend like a rod seen through glass. The
 `.icon` format's own refraction setting is a legacy option that macOS's app-icon renderer ignores.
 
-## Contact
-
-Questions, ideas or press: open an issue, or email contact@mahtabmashuq.com.
-
 ## Licence
 
 Cue is free software, licensed under the GNU General Public License, version 2 or (at your
