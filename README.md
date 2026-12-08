@@ -58,6 +58,74 @@ VLC engine tuning (hardware decoding, caching, subtitle rendering, ReplayGain, d
 What Cue remembers between launches, and why some things are deliberately forgotten, is set out
 in [docs/settings-and-memory.md](docs/settings-and-memory.md).
 
+## Keyboard shortcuts
+
+Cue has QuickTime-style shortcuts. The player-window keys below work only when the main player window has keyboard focus, that window has no open sheet, and you are not typing in a text field. Holding Command or Control stops a player-window key from running, so a menu shortcut can run instead.
+
+The two tables below are separate: player-window keys, then menu shortcuts. This list was checked against the source and has not been verified on a Mac.
+
+### Player-window keys
+
+| Shortcut | Action |
+| --- | --- |
+| Space | Play or pause |
+| ← | While playing, jump back by the arrow-skip setting (default 10 seconds). While paused, step back one frame if “arrows step frames when paused” is on (the default); otherwise jump back by the arrow-skip setting. |
+| → | Same as ←, forward |
+| ⇧← | Jump back 3 seconds |
+| ⇧→ | Jump forward 3 seconds |
+| ⌥← | Go to the beginning |
+| ⌥→ | Jump near the end (0.5 seconds before the end) |
+| ↑ | Increase volume by 5 |
+| ↓ | Decrease volume by 5 |
+| Esc | Exit full screen, only while full screen |
+| J | Rewind scanning. Each press steps the scan speed up (2×, 4×, 8×, 16×, 32×). |
+| K | Stop scanning and pause |
+| L | If paused and not scanning, start playing. Otherwise scan forward faster. |
+| ⌥K | Audio delay −50 ms |
+| ⌥L | Audio delay +50 ms |
+| ⌥H | Subtitle delay −50 ms |
+| ⌥J | Subtitle delay +50 ms |
+| F | Toggle full screen, only when the current item has a video track |
+| M | Mute or unmute |
+| E | Next frame |
+| ⇧E | Previous frame |
+| + | Faster |
+| = | Normal speed (1×) |
+| − | Slower |
+| ] | Faster, fine step (0.1×) |
+| [ | Slower, fine step (0.1×) |
+| Z | Toggle shuffle |
+
+### Menu shortcuts
+
+| Shortcut | Menu item | Notes |
+| --- | --- | --- |
+| ⌘O | Open File… | |
+| ⌘L | Open Location… | |
+| ⇧⌘O | Add to Playlist… | |
+| ⌥⌘O | Add Subtitle File… | |
+| ⌥⌘C | Copy Frame | Disabled when there is no video |
+| ⌘1 | Actual Size | Disabled when there is no video |
+| ⌘3 | Fit to Screen | Disabled when there is no video |
+| ⌘= | Increase Size | Disabled when there is no video. Not the same key as bare `=`, which sets normal speed. |
+| ⌘− | Decrease Size | Disabled when there is no video. Not the same key as bare `−`, which slows playback. |
+| ⌥⌘T | Float on Top | |
+| ⌥⌘L | Loop | Not the same key as ⌘L (Open Location) or bare L (scan forward). |
+| ⌘. | Stop | |
+| ⌥⌘← | Jump back by the long-skip setting (default 1 minute) | |
+| ⌥⌘→ | Jump forward by the long-skip setting (default 1 minute) | |
+| ⌘← | Previous item | |
+| ⌘→ | Next item | |
+| ⇧⌘N | Next chapter | |
+| ⇧⌘P | Previous chapter | |
+| ⇧⌘R | Record, or stop recording | |
+| ⇧⌘E | Equalizer… | |
+| ⌥⌘S | Take Snapshot | Disabled when there is no video |
+| ⌥⌘E | Video Effects… | |
+| ⇧⌘S | Track Synchronization… | |
+| ⌘I | Movie Inspector | |
+| ⌥⌘P | Playlist | |
+
 ## Rebuilding the VLC engine
 
 `Vendor/libvlc` is generated, not committed. It was last built from VLC commit
